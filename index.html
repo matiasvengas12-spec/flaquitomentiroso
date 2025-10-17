@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Llamada al Flaquito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+        }
+      }
+    </script>
+    <style>
+      @keyframes gentle-pulse {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.02); opacity: 1; }
+      }
+      @keyframes party-lights {
+        0% { filter: saturate(1.5) brightness(0.9) hue-rotate(0deg); }
+        33% { filter: saturate(1.5) brightness(0.95) hue-rotate(20deg); }
+        66% { filter: saturate(1.5) brightness(0.9) hue-rotate(-20deg); }
+        100% { filter: saturate(1.5) brightness(0.9) hue-rotate(0deg); }
+      }
+      .animate-gentle-pulse {
+        animation: gentle-pulse 8s ease-in-out infinite;
+      }
+      .animate-party-lights {
+        animation: party-lights 3s ease-in-out infinite;
+      }
+
+      .speech-bubble {
+        position: relative;
+        background: #f87171; /* rose-400 */
+        border-radius: .4em;
+        color: white;
+        padding: 0.75rem 1rem;
+        max-width: 80%;
+      }
+
+      /* Tail pointing LEFT */
+      .speech-bubble-user:after {
+        content: '';
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        border: 15px solid transparent;
+        border-left: 0;
+        border-right-color: #f87171; /* rose-400 */
+        margin-top: -15px;
+      }
+      
+      .speech-bubble-model {
+        background: #374151; /* gray-700 */
+      }
+      
+      /* Tail pointing RIGHT */
+      .speech-bubble-model:after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        border: 15px solid transparent;
+        border-right: 0;
+        border-left-color: #374151; /* gray-700 */
+        margin-top: -15px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900">
+    <div id="root"></div>
+  </body>
+</html>
